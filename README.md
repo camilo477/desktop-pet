@@ -393,10 +393,13 @@ paints separately. Physical display latency requires a desktop measurement.
 
 ## Miga on the web
 
-Run `python3 scripts/export_web.py path/to/site/src/miga` to export the cat and
-the default physical keyboard as an inline SVG, together with its TypeScript
-controller. The exporter uses the same artwork, key polygons and paw contact
-points as the desktop app and only needs the Python standard library.
+Run `.venv/bin/python scripts/export_web.py path/to/site/src/miga` in the
+desktop app's PySide6 environment. Keep the SVG, both TypeScript modules and
+`miga-head.webp` together. The exporter uses the native CatArt painter for
+the neutral face, gaze, expression, petting and sleep poses, body shading,
+and keyboard. The browser selects frames from the head atlas and deforms the
+forelegs to follow the physical key or mouse position. The static SVG includes
+the native resting face even before the browser loads the atlas.
 
 Render the SVG in a positioned container and overlay it with a transparent
 button of the same size, initially disabled. Give the button a localized
