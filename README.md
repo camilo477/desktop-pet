@@ -398,9 +398,11 @@ the default physical keyboard as an inline SVG, together with its TypeScript
 controller. The exporter uses the same artwork, key polygons and paw contact
 points as the desktop app and only needs the Python standard library.
 
-Render the SVG inside a button with a localized accessible name (for example,
-“Pet Miga”), initially disabled. Call `mountMiga(button)` from the exported
-`miga.ts` once the button is in the document. The returned controller supports
+Render the SVG in a positioned container and overlay it with a transparent
+button of the same size, initially disabled. Give the button a localized
+accessible name (for example, “Pet Miga”). Keeping the decorative key legends
+outside the button preserves its voice-control label. Call `mountMiga(button, svg)`
+from the exported `miga.ts` once both elements are in the document. The returned controller supports
 `setMotion(boolean)` and `destroy()`. Miga follows the pointer, uses the mouse
 and keyboard, accepts a stroke and falls asleep after three minutes of inactivity.
 The controller reacts to events within the page while the cat is visible and
